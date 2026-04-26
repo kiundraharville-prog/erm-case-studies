@@ -1,0 +1,47 @@
+Hospital Management ERM
+
+Entities:
+Patient
+Doctor
+Appointment
+
+Attributes:
+
+Patient:
+- patient_id (Primary Key)
+- name
+- date_of_birth
+- medical_history
+
+Doctor:
+- doctor_id (Primary Key)
+- name
+- specialty
+- phone
+
+Appointment:
+- appointment_id (Primary Key)
+- date
+- time
+- patient_id (Foreign Key)
+- doctor_id (Foreign Key)
+
+Keys:
+
+Primary Keys:
+patient_id
+doctor_id
+appointment_id
+
+Foreign Keys:
+Appointment.patient_id → Patient
+Appointment.doctor_id → Doctor
+
+Relationships (Cardinality):
+
+Patient to Appointment: One-to-Many (1:N)
+Doctor to Appointment: One-to-Many (1:N)
+
+Description:
+Each appointment is associated with one patient and one doctor.
+A patient can have multiple appointments, and a doctor can have multiple appointments.

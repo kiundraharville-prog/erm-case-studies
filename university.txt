@@ -1,0 +1,50 @@
+University Enrollment ERM
+
+Entities:
+Student
+Course
+Professor
+Enrollment (Junction Table)
+
+Attributes:
+
+Student:
+- student_id (Primary Key)
+- name
+- major
+
+Course:
+- course_id (Primary Key)
+- name
+- credits
+- professor_id (Foreign Key)
+
+Professor:
+- professor_id (Primary Key)
+- name
+- department
+
+Enrollment:
+- student_id (Foreign Key)
+- course_id (Foreign Key)
+
+Keys:
+
+Primary Keys:
+student_id
+course_id
+professor_id
+
+Foreign Keys:
+Enrollment.student_id → Student
+Enrollment.course_id → Course
+Course.professor_id → Professor
+
+Relationships (Cardinality):
+
+Student to Course: Many-to-Many (N:M)
+Professor to Course: One-to-Many (1:N)
+
+Description:
+A student can enroll in multiple courses, and a course can have many students.
+A professor can teach multiple courses, but each course is taught by one professor.

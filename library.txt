@@ -1,0 +1,46 @@
+Library System ERM
+
+Entities:
+Book
+Member
+Borrow (Junction Table)
+
+Attributes:
+
+Book:
+- book_id (Primary Key)
+- title
+- author
+- genre
+
+Member:
+- member_id (Primary Key)
+- name
+- address
+- phone
+
+Borrow:
+- borrow_id (Primary Key)
+- borrow_date
+- return_date
+- member_id (Foreign Key)
+- book_id (Foreign Key)
+
+Keys:
+
+Primary Keys:
+book_id
+member_id
+borrow_id
+
+Foreign Keys:
+Borrow.member_id → Member
+Borrow.book_id → Book
+
+Relationships (Cardinality):
+
+Member to Book: Many-to-Many (N:M)
+
+Description:
+A member can borrow multiple books, and a book can be borrowed by multiple members over time.
+The Borrow table tracks each borrowing transaction.
